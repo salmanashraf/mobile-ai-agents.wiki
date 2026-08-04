@@ -7,7 +7,7 @@ How to build and submit a new agent, skill, or prompt.
 ## Before You Start
 
 1. **Search `agents/`** — check that the agent doesn't already exist
-2. **Open an issue** using the [New Agent template](https://github.com/salmanashraf/mobile-dev-skills/issues/new?template=new_agent.md) and describe your idea
+2. **Open an issue** using the [New Agent template](https://github.com/salmanashraf/mobile-ai-agents/issues/new?template=new_agent.md) and describe your idea
 3. **Wait for a thumbs-up** before building — this avoids duplicate effort and ensures the agent fits the repo's scope
 
 ---
@@ -157,7 +157,7 @@ Before opening a PR:
 
 ## What to Contribute Next
 
-See [docs/roadmap/github-issues.md](https://github.com/salmanashraf/mobile-dev-skills/blob/main/docs/roadmap/github-issues.md) for 10 planned agents with full specifications ready to implement.
+See [docs/roadmap/github-issues.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/roadmap/github-issues.md) for planned agents and workflows with full specifications ready to implement.
 
 ---
 

@@ -6,6 +6,8 @@ This page walks through every step of using an agent — from choosing the right
 
 ## Step 1 — Choose the Right Agent
 
+For the current complete list, see [[Agents]]. The quick routing table below covers the most common entry points.
+
 | I want to... | Agent to use |
 |---|---|
 | Review a Kotlin/Compose file | `agents/android/code-reviewer` |

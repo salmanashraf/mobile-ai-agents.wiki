@@ -18,7 +18,7 @@ No. Every agent is a plain text file. Copy the system prompt, paste into your AI
 
 **Q: Can I use these agents with the API?**
 
-Yes. Copy the `## System Prompt` text as the `system` parameter in any OpenAI or Anthropic API call. See [docs/chatgpt-integration.md](https://github.com/salmanashraf/mobile-dev-skills/blob/main/docs/chatgpt-integration.md) for a working Python example.
+Yes. Copy the `## System Prompt` text as the `system` parameter in any OpenAI or Anthropic API call. See [docs/chatgpt-integration.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/chatgpt-integration.md) for a working Python example.
 
 ---
 
@@ -52,7 +52,7 @@ No — LLMs are non-deterministic. The structure (section names, severity labels
 
 1. Paste more context — include the full class, not a snippet
 2. Add `RELATED_CODE` if relevant files are involved
-3. If the agent still misses it consistently, [open a GitHub issue](https://github.com/salmanashraf/mobile-dev-skills/issues) — we'll improve the system prompt and add a test case
+3. If the agent still misses it consistently, [open a GitHub issue](https://github.com/salmanashraf/mobile-ai-agents/issues) — we'll improve the system prompt and add a test case
 
 ---
 

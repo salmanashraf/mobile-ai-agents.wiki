@@ -1,4 +1,4 @@
-## Mobile Dev Skill Agents
+## Mobile AI Agents
 
 **[Home](Home)**
 
@@ -9,8 +9,10 @@
 - [Tool Guides](Tool-Guides)
 
 **Reference**
+- [Agents](Agents)
 - [Platform Guide](Platform-Guide)
 - [Skills and Prompts](Skills-and-Prompts)
+- [Workflows](Workflows)
 - [Reference](Reference)
 
 **Community**
@@ -20,6 +22,6 @@
 ---
 
 **Repository**
-[github.com/salmanashraf/mobile-dev-skills](https://github.com/salmanashraf/mobile-dev-skills)
+[github.com/salmanashraf/mobile-ai-agents](https://github.com/salmanashraf/mobile-ai-agents)
 
-**Version:** v1.0.0 · MIT License
+**Version:** v1.0.26 · MIT License

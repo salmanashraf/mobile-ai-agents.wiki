@@ -1,6 +1,6 @@
 # Tool Guides
 
-How to use Mobile Dev Skill Agents with Claude Code, Cursor, ChatGPT, and GitHub Copilot.
+How to use Mobile AI Agents with Claude Code, Cursor, ChatGPT, GitHub Copilot, Windsurf, and Codex.
 
 ---
 
@@ -31,7 +31,7 @@ Use the agent at agents/android/code-reviewer/agent.md to review:
 Review the full data flow for Clean Architecture violations.
 ```
 
-Full guide: [docs/getting-started.md](https://github.com/salmanashraf/mobile-dev-skills/blob/main/docs/getting-started.md)
+Full guide: [docs/getting-started.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/getting-started.md)
 
 ---
 
@@ -68,7 +68,7 @@ Composer shows you a diff of every change — accept or reject individually.
 Review both files together and flag any layer boundary violations.
 ```
 
-Full guide: [docs/cursor-integration.md](https://github.com/salmanashraf/mobile-dev-skills/blob/main/docs/cursor-integration.md)
+Full guide: [docs/cursor-integration.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/cursor-integration.md)
 
 ---
 
@@ -83,7 +83,7 @@ Full guide: [docs/cursor-integration.md](https://github.com/salmanashraf/mobile-
 
 ### Method 2 — Custom GPT (recommended for teams)
 
-A ready-made Custom GPT system prompt lives in [docs/chatgpt-integration.md](https://github.com/salmanashraf/mobile-dev-skills/blob/main/docs/chatgpt-integration.md). It routes to the right agent automatically based on what you describe — one GPT covers all 16 agents.
+A ready-made Custom GPT system prompt lives in [docs/chatgpt-integration.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/chatgpt-integration.md). It routes to the right agent automatically based on what you describe.
 
 **To set up:**
 1. Go to ChatGPT → My GPTs → Create a GPT → Configure tab
@@ -109,7 +109,7 @@ assistant = client.beta.assistants.create(
 )
 ```
 
-Full guide: [docs/chatgpt-integration.md](https://github.com/salmanashraf/mobile-dev-skills/blob/main/docs/chatgpt-integration.md)
+Full guide: [docs/chatgpt-integration.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/chatgpt-integration.md)
 
 ---
 
@@ -117,7 +117,7 @@ Full guide: [docs/chatgpt-integration.md](https://github.com/salmanashraf/mobile
 
 ### How Agents Load
 
-`.github/copilot-instructions.md` is read when you use `@workspace` in Copilot Chat. It contains condensed agent rules for all 16 agents.
+`.github/copilot-instructions.md` is read when you use `@workspace` in Copilot Chat. It contains condensed Mobile AI Agents rules.
 
 ### Copilot Chat
 
@@ -148,7 +148,7 @@ Copilot Edits proposes a diff inline — accept or discard each change.
 separate domain, data, and presentation layers? List any violations.
 ```
 
-Full guide: [docs/vscode-copilot-integration.md](https://github.com/salmanashraf/mobile-dev-skills/blob/main/docs/vscode-copilot-integration.md)
+Full guide: [docs/vscode-copilot-integration.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/vscode-copilot-integration.md)
 
 ---
 
