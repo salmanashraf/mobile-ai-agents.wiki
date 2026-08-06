@@ -62,6 +62,7 @@ device-proof-report turn the Mobile MCP screenshots and actions into DEVICE_QA_R
 | Investigate an ANR | `anr-investigation`, `@FREEZE`, `/anr-investigation` |
 | Investigate a memory leak | `memory-leak-analyzer`, `@RETAINER`, `/memory-leak-investigation` |
 | Debug a crash | `@CRASHER`, `android-crash-analyzer`, `crash-analyzer-ios`, `/crash-triage` |
+| Fix startup, jank, ANR, memory, battery, network, or app size | `@PERF`, `@FREEZE`, `@RETAINER`, `/perf-audit`, `perf-sprint` |
 | Review Swift or SwiftUI code | `swift-reviewer`, `@SWIFT`, `/swift-review`, `/swiftui-review` |
 | Build a Flutter feature | `bloc-feature-builder`, `@DART`, `/flutter-review`, `/flutter-tdd` |
 | Optimize React Native | `performance-optimizer`, `@BRIDGE`, `/rn-performance`, `/bridge-audit` |
@@ -87,6 +88,23 @@ Run `/mobile-mcp-qa` first to install or launch the app, tap through the flow, a
 - bugs with repro steps and next fixes
 
 Use this for PR handoff, release gates, bug fixes, screenshot validation, and Mobile Harness reports.
+
+---
+
+## Performance Loop
+
+Use the Performance Loop when users report slowness, freezes, jank, memory growth, battery drain, network waste, or app size problems. Start with evidence, not guesses:
+
+```text
+1. Identify the symptom: startup, ANR, memory, frame, battery, network, size, slow screen.
+2. Collect device, OS, app version, commit, flow, profiler traces, screenshots, logs, and baseline numbers.
+3. Route to @PERF, @FREEZE, @RETAINER, /perf-audit, /anr-investigation, or /memory-leak-investigation.
+4. Fix one bottleneck at a time.
+5. Re-measure the same flow on the same target.
+6. Produce PERFORMANCE_AUDIT_REPORT.md with before/after metrics and regression monitoring.
+```
+
+Use this for release gates, slow-screen bugs, ANR investigations, memory leak reports, and any PR where performance risk matters.
 
 ---
 

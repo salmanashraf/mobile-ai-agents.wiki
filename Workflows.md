@@ -61,6 +61,35 @@ Use it for PR reviews, release gates, bug fixes, screenshot validation, and Mobi
 
 ---
 
+## Performance Loop
+
+Use the Performance Loop when the issue is performance-related and needs measurable proof. It covers:
+
+- startup and time to interactive
+- ANRs and frozen UI
+- memory leaks and OOM risk
+- frame drops and jank
+- battery drain
+- network overuse
+- APK/AAB/IPA or bundle size
+- slow screens
+- regression monitoring
+
+Route the work like this:
+
+| Symptom | Start With | Evidence |
+|---|---|---|
+| Startup delay | `@PERF`, `/perf-audit` | Cold/hot start times, trace |
+| ANR | `@FREEZE`, `/anr-investigation` | Play Console cluster, `traces.txt` |
+| Memory leak | `@RETAINER`, `/memory-leak-investigation` | LeakCanary trace, heap growth |
+| Jank | `@PERF`, platform reviewer | Frame times, profiler trace |
+| React Native re-render | `performance-optimizer`, `/rn-performance` | React Profiler, Flipper |
+| Unity frame spike | `@FORGE`, `/game-perf` | Unity Profiler, frame debugger |
+
+The expected handoff is `PERFORMANCE_AUDIT_REPORT.md` with baseline metrics, findings, root cause, changes made, before/after verification, trace links, and regression monitoring.
+
+---
+
 ## Issue To Agent
 
 Use `issue-to-agent` when a GitHub issue needs to become executable work. It classifies the issue type, chooses the right agent/skills, names likely files, creates an implementation plan, and defines verification and done criteria.

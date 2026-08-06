@@ -77,6 +77,41 @@ OVERALL VERDICT: PASS / NEEDS WORK / REWRITE
 
 ---
 
+### Performance Audit Report
+
+Use this after `perf-sprint`, `/perf-audit`, ANR investigation, memory leak investigation, or any performance-focused PR.
+
+```
+# Performance Audit Report
+
+## Summary
+Result: PASS | FAIL | BLOCKED
+Platform:
+Device:
+OS Version:
+App Version:
+Commit:
+Flow:
+Performance Area: Startup | ANR | Memory | Frame | Battery | Network | Size | Slow Screen | Regression
+
+## Baseline
+| Metric | Before | Target | Evidence |
+|---|---:|---:|---|
+
+## Findings
+| ID | Severity | Area | Evidence | Root Cause | Fix Summary |
+|---|---|---|---|---|---|
+
+## Verification
+| Metric | Before | After | Result | Evidence |
+|---|---:|---:|---|---|
+
+## Regression Monitoring
+- <test, CI threshold, dashboard, alert, or follow-up issue>
+```
+
+---
+
 ### Crash Analyzer Agents (Android, iOS)
 
 ```
