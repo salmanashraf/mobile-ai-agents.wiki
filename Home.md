@@ -12,7 +12,7 @@ Mobile AI Agents helps you plan, build, review, test, verify, and release mobile
 |---|---:|---|
 | Agents | 36 | Structured specialist work such as crash analysis, code review, UI generation, security scanning, release notes, and store copy |
 | Skills | 52 | Focused prompt modules you can compose into any coding session |
-| Workflows | 15 | End-to-end loops such as issue-to-agent, device proof reports, mobile harness, release cycle, and app launch |
+| Workflows | 16 | End-to-end loops such as issue-to-agent, device proof reports, mobile flight recorder, mobile harness, release cycle, and app launch |
 
 Start here:
 
@@ -67,6 +67,7 @@ device-proof-report turn the Mobile MCP screenshots and actions into DEVICE_QA_R
 | Build a Flutter feature | `bloc-feature-builder`, `@DART`, `/flutter-review`, `/flutter-tdd` |
 | Optimize React Native | `performance-optimizer`, `@BRIDGE`, `/rn-performance`, `/bridge-audit` |
 | Verify an app on a device | `/mobile-mcp-qa`, `device-proof-report` |
+| Preserve project context for the next AI session | `mobile-flight-recorder`, Mobile Memory |
 | Run release gates | `app-launch`, `release-cycle`, `/security-audit`, `/release-prep` |
 | Turn a GitHub issue into a plan | `issue-to-agent` |
 
@@ -88,6 +89,26 @@ Run `/mobile-mcp-qa` first to install or launch the app, tap through the flow, a
 - bugs with repro steps and next fixes
 
 Use this for PR handoff, release gates, bug fixes, screenshot validation, and Mobile Harness reports.
+
+---
+
+## Mobile Flight Recorder
+
+Mobile Flight Recorder preserves project context so any AI tool can resume days or weeks later without asking the user to re-explain the app.
+
+Run it at the end of every meaningful session:
+
+```text
+Run Mobile Flight Recorder. Update MOBILE_AGENCY_CONTEXT.md and MOBILE_MEMORY.md if useful. Capture decisions, files changed, tests run, known bugs, device setup, links, and exactly one Next Recommended Action. Do not include secrets.
+```
+
+It records app goal, platform, stack, architecture, implemented features, current task, pending tasks, known bugs, real test commands, design source, device/Mobile MCP setup, decisions, changed files, evidence, links, and one next recommended action.
+
+Resume any AI tool with:
+
+```text
+Read MOBILE_AGENCY_CONTEXT.md and MOBILE_MEMORY.md if present. Continue from Next Recommended Action. Inspect changed files before editing and update the flight recorder before stopping.
+```
 
 ---
 
@@ -114,7 +135,7 @@ Use this for release gates, slow-screen bugs, ANR investigations, memory leak re
 |---|---|
 | [[Agents]] | All 36 agents, grouped by platform, with usage guidance |
 | [[Skills and Prompts]] | All 52 skills and the prompt library |
-| [[Workflows]] | All 15 workflows and when to use each |
+| [[Workflows]] | All 16 workflows and when to use each |
 | [[Using Agents]] | How to choose, apply, and interpret any agent |
 | [[Tool Guides]] | Claude Code, Cursor, ChatGPT, GitHub Copilot, Windsurf, Codex |
 | [[Platform Guide]] | Per-platform tips and gotchas |

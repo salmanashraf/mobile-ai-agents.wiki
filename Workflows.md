@@ -33,6 +33,7 @@ Installed workflows can also be used as slash commands or copied into your AI to
 | `new-project-setup` | `workflows/new-project-setup.md` | Start a new mobile app with architecture, CI, security baseline | Setup checklist and starter plan |
 | `app-launch` | `workflows/app-launch.md` | Prepare a mobile app for store launch | Security, performance, listing, release checks |
 | `perf-sprint` | `workflows/perf-sprint.md` | Run a focused performance improvement cycle | Baseline, fixes, measurements |
+| `mobile-flight-recorder` | `workflows/mobile-flight-recorder.md` | Preserve project context before switching sessions or tools | `MOBILE_AGENCY_CONTEXT.md` and resume prompt |
 | `mobile-memory-workflow` | `workflows/mobile-memory-workflow.md` | Preserve and resume project context | Mobile Memory checkpoint |
 | `issue-to-agent` | `workflows/issue-to-agent.md` | Convert a GitHub issue into the right agent/skill execution plan | `ISSUE EXECUTION PLAN` |
 | `device-proof-report` | `workflows/device-proof-report.md` | Turn Mobile MCP evidence into durable proof | `DEVICE_QA_REPORT.md` |
@@ -58,6 +59,36 @@ It records:
 - issues with repro steps and suggested fixes
 
 Use it for PR reviews, release gates, bug fixes, screenshot validation, and Mobile Harness task completion.
+
+---
+
+## Mobile Flight Recorder
+
+Use `mobile-flight-recorder` at the end of a session when decisions, code changes, bugs, device setup, or next actions must survive across AI tools.
+
+It creates or updates `MOBILE_AGENCY_CONTEXT.md`, a stable project flight recorder that records:
+
+- app goal, platform, stack, repo, and branch
+- current architecture and implemented features
+- current task, pending tasks, known bugs, and risks
+- test/build commands that actually ran
+- design source and Mobile MCP/device setup
+- agent findings, decisions, changed files, evidence, and links
+- exactly one next recommended action
+
+Run it with:
+
+```text
+Run Mobile Flight Recorder. Update MOBILE_AGENCY_CONTEXT.md and MOBILE_MEMORY.md if useful. Capture decisions, files changed, tests run, known bugs, device setup, links, and exactly one Next Recommended Action. Do not include secrets.
+```
+
+Resume any AI tool with:
+
+```text
+Read MOBILE_AGENCY_CONTEXT.md and MOBILE_MEMORY.md if present. Continue from Next Recommended Action. Inspect changed files before editing and update the flight recorder before stopping.
+```
+
+Flight Recorder integrates with `MOBILE_MEMORY.md`, `MRECALL.md`, and `.mobile-ai-agents/memory/` when present. Use `MOBILE_AGENCY_CONTEXT.md` for the broader project state and `MOBILE_MEMORY.md` for compact session continuity.
 
 ---
 
