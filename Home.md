@@ -11,13 +11,14 @@ Mobile AI Agents helps you plan, build, review, test, verify, and release mobile
 | Resource | Count | Best For |
 |---|---:|---|
 | Agents | 36 | Structured specialist work such as crash analysis, code review, UI generation, security scanning, release notes, and store copy |
-| Skills | 52 | Focused prompt modules you can compose into any coding session |
+| Skills | 53 | Focused prompt modules you can compose into any coding session |
 | Workflows | 16 | End-to-end loops such as issue-to-agent, device proof reports, mobile flight recorder, mobile harness, release cycle, and app launch |
 
 Start here:
 
 - [[Agents]] - choose the right specialist agent and see how to invoke it.
 - [[Skills and Prompts]] - browse every skill by platform and use case.
+- [[Mobile App Design]] - create, redesign, and reskin mobile app UI.
 - [[Workflows]] - choose a full process when you need planning, QA, release, or device proof.
 - [[Tool Guides]] - use the toolkit in Claude Code, Cursor, ChatGPT, GitHub Copilot, Windsurf, and Codex.
 
@@ -70,6 +71,7 @@ device-proof-report turn the Mobile MCP screenshots and actions into DEVICE_QA_R
 | Preserve project context for the next AI session | `mobile-flight-recorder`, Mobile Memory |
 | Run release gates | `app-launch`, `release-cycle`, `/security-audit`, `/release-prep` |
 | Turn a GitHub issue into a plan | `issue-to-agent` |
+| Create or reskin mobile UI | `/mobile-app-design` |
 
 ---
 
@@ -134,7 +136,8 @@ Use this for release gates, slow-screen bugs, ANR investigations, memory leak re
 | Page | What It Covers |
 |---|---|
 | [[Agents]] | All 36 agents, grouped by platform, with usage guidance |
-| [[Skills and Prompts]] | All 52 skills and the prompt library |
+| [[Skills and Prompts]] | All 53 skills and the prompt library |
+| [[Mobile App Design]] | How to use `/mobile-app-design` for new screens, redesigns, and app reskins |
 | [[Workflows]] | All 16 workflows and when to use each |
 | [[Using Agents]] | How to choose, apply, and interpret any agent |
 | [[Tool Guides]] | Claude Code, Cursor, ChatGPT, GitHub Copilot, Windsurf, Codex |

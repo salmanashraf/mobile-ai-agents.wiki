@@ -12,6 +12,7 @@
 - [Agents](Agents)
 - [Platform Guide](Platform-Guide)
 - [Skills and Prompts](Skills-and-Prompts)
+- [Mobile App Design Skill](Mobile-App-Design)
 - [Workflows](Workflows)
 - [Reference](Reference)
 

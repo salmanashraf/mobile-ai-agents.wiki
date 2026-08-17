@@ -111,6 +111,7 @@ Then run commands such as:
 | `/deeplink-debug` | `skills/cross-platform/deeplink-debug.md` | Debug Android/iOS deep links and app links |
 | `/feature-slice` | `skills/cross-platform/feature-slice.md` | Break an epic into shippable mobile tasks |
 | `/grill-mobile` | `skills/cross-platform/grill-mobile.md` | Ask product/technical questions before coding |
+| `/mobile-app-design` | `skills/cross-platform/mobile-app-design.md` | Create, redesign, or fully reskin mobile app screens and flows |
 | `/mobile-mcp-qa` | `skills/cross-platform/mobile-mcp-qa.md` | Run device/emulator/simulator QA with Mobile MCP |
 | `/mobile-memory-graph` | `skills/cross-platform/mobile-memory-graph.md` | Build a mobile knowledge graph from project files |
 | `/mobile-memory-search` | `skills/cross-platform/mobile-memory-search.md` | Search local Mobile AI Agents memory |
@@ -135,6 +136,7 @@ Then run commands such as:
 | Android ANR | `/anr-investigation` + `/perf-audit` + `/android-tdd` |
 | Memory leak | `/memory-leak-investigation` + `/android-tdd` |
 | PRD completion | `/prd-verification` + `/mobile-mcp-qa` |
+| Mobile UI reskin | `/grill-mobile` + `/mobile-app-design` + `/prd-verification` + `/mobile-mcp-qa` |
 
 ---
 
