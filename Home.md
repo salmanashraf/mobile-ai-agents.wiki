@@ -19,6 +19,7 @@ Start here:
 - [[Agents]] - choose the right specialist agent and see how to invoke it.
 - [[Skills and Prompts]] - browse every skill by platform and use case.
 - [[Mobile App Design]] - create, redesign, and reskin mobile app UI.
+- [[Mobile Harness]] - guide a first app from stack selection through implementation and device proof.
 - [[Workflows]] - choose a full process when you need planning, QA, release, or device proof.
 - [[Tool Guides]] - use the toolkit in Claude Code, Cursor, ChatGPT, GitHub Copilot, Windsurf, and Codex.
 
@@ -72,6 +73,7 @@ device-proof-report turn the Mobile MCP screenshots and actions into DEVICE_QA_R
 | Run release gates | `app-launch`, `release-cycle`, `/security-audit`, `/release-prep` |
 | Turn a GitHub issue into a plan | `issue-to-agent` |
 | Create or reskin mobile UI | `/mobile-app-design` |
+| Build a first app and choose a stack | `MOBILE-HARNESS` in `BEGINNER_GUIDED` mode |
 
 ---
 

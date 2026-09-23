@@ -39,7 +39,7 @@ Installed workflows can also be used as slash commands or copied into your AI to
 | `device-proof-report` | `workflows/device-proof-report.md` | Turn Mobile MCP evidence into durable proof | `DEVICE_QA_REPORT.md` |
 | `appforge-workflow` | `workflows/appforge-workflow.md` | Go from app idea to PRD, design, tasks, QA, Play Store prep | Product and implementation artifacts |
 | `mobile-mcp-qa` | `workflows/mobile-mcp-qa.md` | Verify a mobile flow on a device, emulator, or simulator | `MOBILE_MCP_QA_REPORT.md` |
-| `mobile-harness` | `workflows/mobile-harness.md` | Orchestrate PRD, build, tests, UI match, device QA, reports | `MOBILE_HARNESS_REPORT.md` |
+| [`mobile-harness`](Mobile-Harness) | `workflows/mobile-harness.md` | Guide beginners or execute approved tasks through build, verification, device proof, and memory | `MOBILE_HARNESS_REPORT.md` |
 
 ---
 

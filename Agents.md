@@ -92,7 +92,7 @@ RELATED_CODE:
 | CRASHER | `agents/cross-platform/crasher/agent.md` | Cross-platform crash triage | Root cause, concrete fix, regression test |
 | FIGMA | `agents/cross-platform/figma/agent.md` | Turn Figma specs into mobile UI code | Compose/SwiftUI/Flutter/RN implementation plan/code |
 | LAUNCHPAD | `agents/cross-platform/launchpad/agent.md` | Store growth, ASO, screenshot planning | App Store/Play Store copy and screenshot brief |
-| MOBILE-HARNESS | `agents/cross-platform/mobile-harness/agent.md` | Top-level planning/build/test/release orchestration | End-to-end report with evidence gates |
+| [MOBILE-HARNESS](Mobile-Harness) | `agents/cross-platform/mobile-harness/agent.md` | Guided idea/stack selection through implementation, verification, device proof, and memory | End-to-end report with evidence gates |
 | MOBILE MEMORY | `agents/cross-platform/mobile-memory/agent.md` | Preserve project context across sessions | Mobile knowledge graph, decisions, next action |
 | PERF | `agents/cross-platform/perf/agent.md` | Slow startup, screen jank, battery/network/size issues | Performance diagnosis and measurement plan |
 | PIPELINE | `agents/cross-platform/pipeline/agent.md` | CI/CD and release automation | Build/test/signing pipeline guidance |

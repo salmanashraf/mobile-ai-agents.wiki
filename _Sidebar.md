@@ -13,6 +13,7 @@
 - [Platform Guide](Platform-Guide)
 - [Skills and Prompts](Skills-and-Prompts)
 - [Mobile App Design Skill](Mobile-App-Design)
+- [Mobile Harness](Mobile-Harness)
 - [Workflows](Workflows)
 - [Reference](Reference)
 
@@ -25,4 +26,4 @@
 **Repository**
 [github.com/salmanashraf/mobile-ai-agents](https://github.com/salmanashraf/mobile-ai-agents)
 
-**Version:** v1.0.26 · MIT License
+**Version:** v1.0.35 · MIT License
