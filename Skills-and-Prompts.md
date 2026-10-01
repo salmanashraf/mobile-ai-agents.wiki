@@ -112,7 +112,7 @@ Then run commands such as:
 | `/feature-slice` | `skills/cross-platform/feature-slice.md` | Break an epic into shippable mobile tasks |
 | `/grill-mobile` | `skills/cross-platform/grill-mobile.md` | Ask product/technical questions before coding |
 | `/mobile-app-design` | `skills/cross-platform/mobile-app-design.md` | Create, redesign, or fully reskin mobile app screens and flows |
-| `/mobile-mcp-qa` | `skills/cross-platform/mobile-mcp-qa.md` | Run device/emulator/simulator QA with Mobile MCP |
+| `/mobile-mcp-qa` | `skills/cross-platform/mobile-mcp-qa.md` | Run device/emulator/simulator QA with Mobile MCP; prepare Android with [[Android Device QA Setup]] |
 | `/mobile-memory-graph` | `skills/cross-platform/mobile-memory-graph.md` | Build a mobile knowledge graph from project files |
 | `/mobile-memory-search` | `skills/cross-platform/mobile-memory-search.md` | Search local Mobile AI Agents memory |
 | `/mobile-memory-save` | `skills/cross-platform/mobile-memory-save.md` | Save session decisions, findings, progress, and next action |

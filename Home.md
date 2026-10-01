@@ -18,6 +18,7 @@ Start here:
 
 - [[Agents]] - choose the right specialist agent and see how to invoke it.
 - [[Skills and Prompts]] - browse every skill by platform and use case.
+- [[Android Device QA Setup]] - check Android tooling and configure Mobile MCP for `/mobile-mcp-qa`.
 - [[Mobile App Design]] - create, redesign, and reskin mobile app UI.
 - [[Mobile Harness]] - guide a first app from stack selection through implementation and device proof.
 - [[Workflows]] - choose a full process when you need planning, QA, release, or device proof.
@@ -54,6 +55,14 @@ Then use a specialist:
 device-proof-report turn the Mobile MCP screenshots and actions into DEVICE_QA_REPORT.md.
 ```
 
+Prepare Android device QA from the app project:
+
+```bash
+npx mobile-ai-agents doctor --platform android
+npx mobile-ai-agents mcp setup --client claude
+npx mobile-ai-agents mcp config init --app-id com.example.app
+```
+
 ---
 
 ## Common Problems And Where To Start
@@ -68,7 +77,7 @@ device-proof-report turn the Mobile MCP screenshots and actions into DEVICE_QA_R
 | Review Swift or SwiftUI code | `swift-reviewer`, `@SWIFT`, `/swift-review`, `/swiftui-review` |
 | Build a Flutter feature | `bloc-feature-builder`, `@DART`, `/flutter-review`, `/flutter-tdd` |
 | Optimize React Native | `performance-optimizer`, `@BRIDGE`, `/rn-performance`, `/bridge-audit` |
-| Verify an app on a device | `/mobile-mcp-qa`, `device-proof-report` |
+| Verify an app on a device | [[Android Device QA Setup]], `/mobile-mcp-qa`, `device-proof-report` |
 | Preserve project context for the next AI session | `mobile-flight-recorder`, Mobile Memory |
 | Run release gates | `app-launch`, `release-cycle`, `/security-audit`, `/release-prep` |
 | Turn a GitHub issue into a plan | `issue-to-agent` |
@@ -139,6 +148,7 @@ Use this for release gates, slow-screen bugs, ANR investigations, memory leak re
 |---|---|
 | [[Agents]] | All 36 agents, grouped by platform, with usage guidance |
 | [[Skills and Prompts]] | All 53 skills and the prompt library |
+| [[Android Device QA Setup]] | Android doctor, Mobile MCP client setup, project flow config, and troubleshooting |
 | [[Mobile App Design]] | How to use `/mobile-app-design` for new screens, redesigns, and app reskins |
 | [[Workflows]] | All 16 workflows and when to use each |
 | [[Using Agents]] | How to choose, apply, and interpret any agent |
