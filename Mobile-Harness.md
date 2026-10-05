@@ -2,7 +2,7 @@
 
 Mobile Harness is the top-level agent and workflow for taking a mobile app from an idea or approved task through implementation, verification, device proof, memory, and the next action.
 
-Version `v1.0.35` adds `BEGINNER_GUIDED` mode for developers who have a rough idea but do not yet know which platform, stack, or development sequence to choose.
+Version `v1.0.37` adds the [[Enterprise Mobile Harness]] contract for governed runs with policy, risk, scope, rollback, hashed evidence, and machine-readable CI results. `BEGINNER_GUIDED` remains available for developers who have a rough idea but do not yet know which platform, stack, or development sequence to choose.
 
 ---
 
@@ -11,14 +11,14 @@ Version `v1.0.35` adds `BEGINNER_GUIDED` mode for developers who have a rough id
 Install the full toolkit:
 
 ```bash
-npx mobile-ai-agents@1.0.35 install --tool claude
+npx mobile-ai-agents@1.0.37 install --tool claude
 ```
 
 Or install only Mobile Harness:
 
 ```bash
-npx mobile-ai-agents@1.0.35 add agent mobile-harness --tool claude
-npx mobile-ai-agents@1.0.35 add workflow mobile-harness --tool claude
+npx mobile-ai-agents@1.0.37 add agent mobile-harness --tool claude
+npx mobile-ai-agents@1.0.37 add workflow mobile-harness --tool claude
 ```
 
 Replace `claude` with `cursor`, `windsurf`, `copilot`, or `codex` when needed.
@@ -40,6 +40,13 @@ Use Mobile Harness when you want the AI to keep ownership of the complete develo
 - save project context and one clear next action
 
 Use APPFORGE alone when you only want discovery, a PRD, design plan, tasks, or roadmap. Use Mobile Harness when you want that plan implemented and proved.
+
+For larger teams, use [[Enterprise Mobile Harness]] to add run identity, baseline commits, risk classification, scoped change budgets, protected paths, policy gates, accountable exceptions, rollback planning, and schema-backed evidence.
+
+```bash
+npx mobile-ai-agents@1.0.37 harness policy init --profile enterprise
+npx mobile-ai-agents@1.0.37 harness policy validate
+```
 
 ---
 
@@ -147,6 +154,8 @@ Inspect changed files before editing and update the flight recorder before stopp
 
 ## Output
 
-Every cycle produces a `MOBILE_HARNESS_REPORT.md` containing the current loop stage, beginner checkpoint, changed files, specialist review, build/tests, PRD verification, UI match, device QA, acceptance criteria, memory update, remaining issues, and one executable next action.
+Every cycle produces a `MOBILE_HARNESS_REPORT.md` containing the current loop stage, changed files, specialist review, build/tests, PRD verification, UI match, device QA, acceptance criteria, memory update, remaining issues, and one executable next action.
 
-[[Home]] · [[Agents]] · [[Workflows]] · [[Mobile App Design]]
+Governed enterprise runs additionally produce `.mobile-ai-agents/harness/runs/<runId>/result.json` and `evidence.json`. Every PASS claim references SHA-256 evidence, and high-risk work must include a tested rollback plan.
+
+[[Home]] · [[Enterprise Mobile Harness]] · [[Agents]] · [[Workflows]] · [[Mobile App Design]]

@@ -21,6 +21,7 @@ Start here:
 - [[Android Device QA Setup]] - check Android tooling and configure Mobile MCP for `/mobile-mcp-qa`.
 - [[Mobile App Design]] - create, redesign, and reskin mobile app UI.
 - [[Mobile Harness]] - guide a first app from stack selection through implementation and device proof.
+- [[Enterprise Mobile Harness]] - govern runs with risk-based policy, scoped changes, rollback, and auditable evidence.
 - [[Workflows]] - choose a full process when you need planning, QA, release, or device proof.
 - [[Tool Guides]] - use the toolkit in Claude Code, Cursor, ChatGPT, GitHub Copilot, Windsurf, and Codex.
 
@@ -63,6 +64,13 @@ npx mobile-ai-agents mcp setup --client claude
 npx mobile-ai-agents mcp config init --app-id com.example.app
 ```
 
+Initialize governed Mobile Harness runs:
+
+```bash
+npx mobile-ai-agents@1.0.37 harness policy init --profile enterprise
+npx mobile-ai-agents@1.0.37 harness policy validate
+```
+
 ---
 
 ## Common Problems And Where To Start
@@ -83,6 +91,7 @@ npx mobile-ai-agents mcp config init --app-id com.example.app
 | Turn a GitHub issue into a plan | `issue-to-agent` |
 | Create or reskin mobile UI | `/mobile-app-design` |
 | Build a first app and choose a stack | `MOBILE-HARNESS` in `BEGINNER_GUIDED` mode |
+| Govern AI changes for a larger organization | [[Enterprise Mobile Harness]] |
 
 ---
 
@@ -150,6 +159,8 @@ Use this for release gates, slow-screen bugs, ANR investigations, memory leak re
 | [[Skills and Prompts]] | All 53 skills and the prompt library |
 | [[Android Device QA Setup]] | Android doctor, Mobile MCP client setup, project flow config, and troubleshooting |
 | [[Mobile App Design]] | How to use `/mobile-app-design` for new screens, redesigns, and app reskins |
+| [[Mobile Harness]] | PRD-to-device verified implementation loop |
+| [[Enterprise Mobile Harness]] | Policy, risk, scope, gates, rollback, evidence, schemas, and CI integration |
 | [[Workflows]] | All 16 workflows and when to use each |
 | [[Using Agents]] | How to choose, apply, and interpret any agent |
 | [[Tool Guides]] | Claude Code, Cursor, ChatGPT, GitHub Copilot, Windsurf, Codex |
