@@ -1,33 +1,42 @@
 # Android Device QA Setup
 
-Use these commands before `/mobile-mcp-qa` to verify Android tooling, configure Mobile MCP without overwriting existing settings, and record the project flow to test.
+Prepare an Android project for the `/mobile-mcp-qa` skill with repeatable environment checks, MCP configuration, and a project-level test definition.
+
+This setup layer verifies prerequisites and records the intended QA flow. Device-flow execution is tracked separately in [issue #54](https://github.com/salmanashraf/mobile-ai-agents/issues/54).
 
 ## Prerequisites
 
 - Node.js 18 or newer
 - Android Studio with Android SDK Platform-Tools
-- Android Emulator with an AVD, or an authorized physical device
+- Android Emulator plus at least one AVD, or an authorized physical device
 - Claude Code, Cursor, Windsurf, or Codex
 
-## Check The Environment
+## 1. Check the Android Environment
 
-Run from the Android, Flutter, or React Native project:
+Run from the mobile app project:
 
 ```bash
 npx mobile-ai-agents doctor --platform android
 ```
 
-The doctor checks the SDK location, `adb`, connected devices, emulator AVDs, Mobile MCP settings, project config, and configured APK. Each warning or failure includes the next action.
+The doctor checks:
 
-For CI or scripts:
+- `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and common SDK locations
+- `adb` availability and version
+- connected and authorized devices
+- Android Emulator installation and configured AVDs
+- Mobile MCP configuration for supported AI clients
+- `.mobile-ai-agents/android-device.json` validity and APK availability
+
+Use machine-readable output in CI or scripts:
 
 ```bash
 npx mobile-ai-agents doctor --platform android --json
 ```
 
-A failed required check returns exit code `1`. Warnings allow the command to succeed while showing what is not ready yet.
+Exit code `1` means at least one required check failed. Warnings identify optional or not-yet-ready items, such as a missing APK before the first build.
 
-## Configure Mobile MCP
+## 2. Configure Mobile MCP
 
 Choose the client you use:
 
@@ -38,18 +47,31 @@ npx mobile-ai-agents mcp setup --client windsurf
 npx mobile-ai-agents mcp setup --client codex
 ```
 
-This adds `@mobilenext/mobile-mcp@latest` while preserving existing settings and MCP servers. It is idempotent, so running the same setup again does not duplicate or rewrite an already-correct entry.
+The command adds this server without deleting existing settings or MCP servers:
 
-| Client | Default config file |
+```json
+{
+  "command": "npx",
+  "args": ["-y", "@mobilenext/mobile-mcp@latest"]
+}
+```
+
+Running the same setup command again is safe and leaves an already-correct file unchanged.
+
+Default configuration files:
+
+| Client | File |
 |---|---|
 | Claude Code | `<project>/.mcp.json` |
 | Cursor | `<project>/.cursor/mcp.json` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | Codex | `~/.codex/config.toml` |
 
-Restart the AI client after setup so the new server is loaded.
+Use `--config <path>` to target a different client config file.
 
-## Define The Project Flow
+## 3. Define the Project QA Flow
+
+Create `.mobile-ai-agents/android-device.json`:
 
 ```bash
 npx mobile-ai-agents mcp config init \
@@ -59,44 +81,58 @@ npx mobile-ai-agents mcp config init \
   --flow "Launch app|Open settings|Enable notifications|Restart app"
 ```
 
-This creates `.mobile-ai-agents/android-device.json` with:
+Generated shape:
 
-- Android application ID
-- APK path
-- automatic, named-emulator, or serial device selection
-- ordered test steps
-- boot and action timeouts
-- screenshot and report evidence directory
+```json
+{
+  "version": 1,
+  "platform": "android",
+  "appId": "com.example.app",
+  "apkPath": "app/build/outputs/apk/debug/app-debug.apk",
+  "device": "auto",
+  "flow": [
+    "Launch app",
+    "Open settings",
+    "Enable notifications",
+    "Restart app"
+  ],
+  "timeouts": {
+    "bootMs": 120000,
+    "actionMs": 15000
+  },
+  "evidenceDir": ".mobile-ai-agents/evidence"
+}
+```
 
-Validate after manual edits:
+You can also copy [the configuration template](https://github.com/salmanashraf/mobile-ai-agents/blob/main/templates/android-device-config.json).
+
+Validate after editing:
 
 ```bash
 npx mobile-ai-agents mcp config validate
 npx mobile-ai-agents mcp config validate --json
 ```
 
-## Run The Skill
+## 4. Run the Skill
 
-When the doctor has no failures, invoke:
+After the doctor has no failures, restart the AI client so it loads Mobile MCP, then invoke:
 
 ```text
 /mobile-mcp-qa
 ```
 
-Use `device-proof-report` after the QA pass when you need a durable `DEVICE_QA_REPORT.md` with screenshots, assertions, logs, bugs, and pass/fail evidence.
+The skill uses the app ID, build, target device, expected flow, and evidence requirements to guide device QA. See [Mobile MCP Integration](Mobile-MCP) for the full prompt format and report output.
 
 ## Troubleshooting
 
-| Result | What to do |
+| Result | Fix |
 |---|---|
-| SDK not found | Set `ANDROID_HOME` or `ANDROID_SDK_ROOT` to the installed SDK. |
+| Android SDK not found | Install the SDK and set `ANDROID_HOME` or `ANDROID_SDK_ROOT`. |
 | `adb` not found | Install Platform-Tools and add `<sdk>/platform-tools` to `PATH`. |
-| No ready device | Start an AVD or connect and authorize a physical device. |
+| No ready device | Start an AVD or connect a device, enable USB debugging, and authorize the computer. |
 | No AVD configured | Create one in Android Studio Device Manager. |
-| Mobile MCP missing | Run `mcp setup --client <client>`, then restart that client. |
-| Invalid project config | Run `mcp config validate` and fix every listed field. |
-| APK missing | Build the configured APK before running device QA. |
+| MCP not configured | Run `mcp setup --client <client>`, then restart the client. |
+| Invalid project config | Run `mcp config validate` and correct every listed field. |
+| APK missing | Build the configured APK before device QA. |
 
-The current commands prepare and validate device QA. Automated CLI execution of the recorded flow is the next phase in [issue #54](https://github.com/salmanashraf/mobile-ai-agents/issues/54).
-
-Full repository guide: [docs/android-device-setup.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/android-device-setup.md)
+Do not use production accounts or irreversible actions during automated QA. Prefer test builds, sandbox credentials, and disposable data.

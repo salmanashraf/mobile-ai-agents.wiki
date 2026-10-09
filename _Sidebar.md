@@ -8,6 +8,15 @@
 - [Using Agents](Using-Agents)
 - [Tool Guides](Tool-Guides)
 
+**Documentation**
+- [All Documentation](Documentation)
+- [Installation](Installation)
+- [Figma MCP and Design Handoff](Figma-MCP)
+- [Figma Spec Tools](Figma-Spec-Tools)
+- [Core Loops](Core-Loops)
+- [Mobile Memory](Mobile-Memory)
+- [Performance Loop](Performance-Loop)
+
 **Reference**
 - [Agents](Agents)
 - [Platform Guide](Platform-Guide)
@@ -28,4 +37,4 @@
 **Repository**
 [github.com/salmanashraf/mobile-ai-agents](https://github.com/salmanashraf/mobile-ai-agents)
 
-**Version:** v1.0.37 · MIT License
+**Version:** v1.0.38 · MIT License

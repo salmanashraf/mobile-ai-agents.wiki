@@ -1,164 +1,153 @@
-# Contributing
+# Contributing to Mobile Dev Skill Agents
 
-How to build and submit a new agent, skill, or prompt.
+Thank you for wanting to make this toolkit better. This guide covers everything you need to submit a high-quality contribution.
+
+---
+
+## Table of Contents
+
+- [Types of Contributions](#types-of-contributions)
+- [Before You Start](#before-you-start)
+- [Adding a New Agent](#adding-a-new-agent)
+- [Adding a New Skill](#adding-a-new-skill)
+- [Adding Prompts](#adding-prompts)
+- [Adding Examples](#adding-examples)
+- [Pull Request Process](#pull-request-process)
+- [Quality Bar](#quality-bar)
+- [Code of Conduct](#code-of-conduct)
+
+---
+
+## Types of Contributions
+
+| Type | Welcome? | Notes |
+|---|---|---|
+| New agent | Yes | Must follow the agent template |
+| New skill | Yes | Must follow the skill template |
+| New prompts | Yes | Group by platform |
+| Bug fix in existing agent | Yes | Describe the problem clearly |
+| Example code | Yes | Must be minimal and self-contained |
+| Documentation | Yes | Fix typos, add clarity |
+| Refactor/restructure | Discuss first | Open an issue before touching structure |
 
 ---
 
 ## Before You Start
 
-1. **Search `agents/`** — check that the agent doesn't already exist
-2. **Open an issue** using the [New Agent template](https://github.com/salmanashraf/mobile-ai-agents/issues/new?template=new_agent.md) and describe your idea
-3. **Wait for a thumbs-up** before building — this avoids duplicate effort and ensures the agent fits the repo's scope
+1. **Search existing issues and PRs** — your idea may already be in progress.
+2. **Open an issue first** for any new agent or significant change. Use the [New Agent template](https://github.com/salmanashraf/mobile-ai-agents/blob/main/.github/ISSUE_TEMPLATE/new_agent.md).
+3. **Keep scope small** — one agent or one skill per PR. Bundled PRs are hard to review.
 
 ---
 
 ## Adding a New Agent
 
-### File structure
-
-Every agent must have all four files:
+### Step 1 — Pick a Platform Directory
 
 ```
-agents/<platform>/<your-agent-name>/
-├── README.md          ← quick start, use cases, related agents
-├── agent.md           ← full spec: input, output, system prompt
-├── example-input.md   ← real, paste-ready input + 2–3 variations
-└── example-output.md  ← verified output from that exact input
+agents/android/
+agents/ios/
+agents/flutter/
+agents/react-native/
+agents/unity/
+agents/unreal/
+agents/cross-platform/
 ```
 
-### Templates
+### Step 2 — Create a Folder
 
-```bash
-cp templates/agent-template.md agents/<platform>/<name>/agent.md
+Use kebab-case. Be specific:
+
+```
+agents/android/memory-leak-detector/   # Good
+agents/android/helper/                 # Too vague
 ```
 
-The template has every required section with guidance comments.
+### Step 3 — Create `agent.md`
 
-### Naming
+Copy [templates/agent-template.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/templates/agent-template.md) and fill in every section. Empty sections are grounds for rejection.
 
-- Folder name: `kebab-case` (e.g. `memory-leak-detector`, `api-contract-reviewer`)
-- Agent file: always `agent.md`
-- Platform folder: use existing folders (`android`, `ios`, `flutter`, `react-native`, `unity`, `unreal`, `cross-platform`)
+Required sections:
 
----
+- `## Purpose` — one sentence
+- `## Input Format` — exact schema with field descriptions
+- `## Output Format` — exact schema with field descriptions
+- `## System Prompt` — the full prompt to paste into an LLM
+- `## Example` — a real, runnable input/output pair
+- `## Notes` — edge cases, limitations, version requirements
 
-## Writing `agent.md`
+### Step 4 — Add an Example File
 
-### Required sections
-
-| Section | What to Include |
-|---|---|
-| `## Purpose` | One sentence — what it does and what problem it solves |
-| `## Input Format` | Code block showing the exact input schema + a Fields table |
-| `## Output Format` | The exact output structure the agent produces |
-| `## System Prompt` | The full prompt in a fenced code block — what you paste into the LLM |
-| `## Example` | One complete input + one complete output (real, tested) |
-| `## Notes` | Edge cases, version requirements, LLM compatibility |
-
-### System Prompt rules
-
-- Written in second person: "You are a senior Android engineer..."
-- State the exact output format the LLM must follow
-- End with: `"Output MUST follow the exact format specified. Do not add extra sections or omit any section."`
-- Keep under 600 tokens — longer prompts break in constrained sessions
-
-### Severity levels (for review agents)
-
-| Level | When to Use |
-|---|---|
-| `CRITICAL` | Crash, memory leak, data loss, security vulnerability, severe perf issue |
-| `WARNING` | Technical debt, anti-pattern, will cause problems at scale |
-| `INFO` | Style, minor improvement, optional enhancement |
-
----
-
-## Writing `example-input.md`
-
-- Use **real code** with intentional issues — not toy pseudocode
-- Include **2–3 variations** at the bottom to show other scenarios the agent handles
-- The main example should produce the full output format when run
-
----
-
-## Writing `example-output.md`
-
-**This must be the real output from testing the agent — not a manually written example.**
-
-Process:
-1. Copy the system prompt into Claude Sonnet 4.6 or GPT-4o
-2. Paste the content from `example-input.md`
-3. Run it — get the actual output
-4. Paste the full output into `example-output.md`
-5. Run it once more with a different input to verify consistency
-
-An agent whose `example-output.md` was hand-written will be rejected.
+Add a matching code file in `examples/<platform>/` that the agent can operate on.
 
 ---
 
 ## Adding a New Skill
 
-```
-skills/<platform>/<skill-name>.md
-```
+A **skill** is a reusable prompt module — shorter than a full agent and composable with others.
 
-Copy `templates/skill-template.md`. A skill must have:
-- **Purpose** — one sentence
-- **When to Use** — 2–3 bullet points
-- **Skill Prompt** — the self-contained prompt block
-- **Example** — real input and output
-- **Composition Example** — how to use with an agent or another skill
-
-Keep skills focused on **one concern**. If it does two things, split it into two skills.
+1. Pick the right platform directory under `skills/`
+2. Copy [templates/skill-template.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/templates/skill-template.md)
+3. Fill in: purpose, when to use, the skill prompt, and one example
 
 ---
 
-## Adding a New Prompt
+## Adding Prompts
 
-```
-prompts/<platform>/<prompt-name>.md
-```
+Prompts live in `prompts/<platform>/`. Each file should:
 
-Copy `templates/prompt-template.md`. A prompt must have:
-- **Purpose** — one sentence
-- **Prompt** — the full text with `[PASTE YOUR CODE HERE]` placeholder
-- **Example Usage** — the prompt with real content substituted in + expected output
-- **Variations** — 1–2 modifications for related use cases
+- Be a standalone `.md` file with a descriptive filename
+- Start with a one-line description comment
+- Include the raw prompt text and one example of expected output
+
+---
+
+## Adding Examples
+
+Example files live in `examples/<platform>/`. Rules:
+
+- Must compile or be syntactically valid
+- Must be self-contained (no external dependencies not explained)
+- Must have intentional issues or characteristics the paired agent can find
+- Include a header comment pointing to the paired agent
+
+---
+
+## Pull Request Process
+
+1. Fork the repo and create a branch: `feat/android-memory-leak-agent`
+2. Make your changes following the templates
+3. Update the README agent table if you added a new agent
+4. Submit the PR using the [PR template](https://github.com/salmanashraf/mobile-ai-agents/blob/main/.github/PULL_REQUEST_TEMPLATE.md)
+5. A maintainer will review within 5 business days
+
+**PR checklist:**
+- [ ] Followed the correct template
+- [ ] All sections in `agent.md` are filled in
+- [ ] Example input/output is real (not placeholder text)
+- [ ] No sensitive data (API keys, real crash logs from production, PII)
+- [ ] README table updated (for new agents)
 
 ---
 
 ## Quality Bar
 
-### An agent is rejected if:
-- `example-output.md` contains placeholder text (`<output here>`, `...`)
-- The system prompt is over 600 tokens
-- The output format is non-deterministic (two runs produce structurally different output)
-- The input format has unlabelled or ambiguous fields
+Agents are rejected if they:
 
-### An agent is accepted if:
-- It solves a problem developers actually hit in production
-- A first-time user can fill the input format correctly without reading the full spec
-- The output is structured enough to be machine-parseable
-- The example was tested on at least one real-world code file
+- Have placeholder examples (`<YOUR CODE HERE>` with no explanation)
+- Duplicate an existing agent without meaningfully improving it
+- Lack an output format definition
+- Produce output that requires significant human cleanup to be useful
 
----
+Agents are accepted if they:
 
-## Pull Request Checklist
-
-Before opening a PR:
-
-- [ ] All four files exist: `README.md`, `agent.md`, `example-input.md`, `example-output.md`
-- [ ] Every section in `agent.md` is filled — no placeholder text
-- [ ] `example-output.md` is real output from testing the system prompt
-- [ ] No sensitive data in examples (real API keys, PII, production crash logs from real users)
-- [ ] The agent was tested on Claude Sonnet 4.6 or GPT-4o
-- [ ] A GitHub issue was opened and approved before building
+- Solve a problem that actually slows developers down
+- Have a concrete, testable example
+- Produce structured, parseable output
+- Work across common versions of the target platform
 
 ---
 
-## What to Contribute Next
+## Code of Conduct
 
-See [docs/roadmap/github-issues.md](https://github.com/salmanashraf/mobile-ai-agents/blob/main/docs/roadmap/github-issues.md) for planned agents and workflows with full specifications ready to implement.
-
----
-
-[[Home]] · [[Using Agents]] · [[FAQ]]
+By contributing, you agree to follow the [Code of Conduct](Code-of-Conduct). Be kind, be specific, be constructive.

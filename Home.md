@@ -11,8 +11,8 @@ Mobile AI Agents helps you plan, build, review, test, verify, and release mobile
 | Resource | Count | Best For |
 |---|---:|---|
 | Agents | 36 | Structured specialist work such as crash analysis, code review, UI generation, security scanning, release notes, and store copy |
-| Skills | 53 | Focused prompt modules you can compose into any coding session |
-| Workflows | 16 | End-to-end loops such as issue-to-agent, device proof reports, mobile flight recorder, mobile harness, release cycle, and app launch |
+| Skills | 63 | Focused prompt modules you can compose into any coding session |
+| Workflows | 17 | End-to-end loops such as issue-to-agent, device proof reports, mobile flight recorder, mobile harness, release cycle, and app launch |
 
 Start here:
 
@@ -172,3 +172,13 @@ Use this for release gates, slow-screen bugs, ANR investigations, memory leak re
 ---
 
 Repository: [github.com/salmanashraf/mobile-ai-agents](https://github.com/salmanashraf/mobile-ai-agents)
+
+## Complete Documentation
+
+- [All documentation](Documentation) — every repository guide and reference.
+- [Figma MCP and Design Handoff](Figma-MCP) — setup, design specs, implementation, and verification.
+- [Figma Spec Tools](Figma-Spec-Tools) — portable extraction and comparison helpers.
+- [Installation](Installation) — choose your coding assistant and install the toolkit.
+- [Core Loops](Core-Loops) — the complete engineering workflow.
+- [Mobile Memory](Mobile-Memory) — preserve decisions across sessions.
+- [Performance Loop](Performance-Loop) — investigate and verify performance improvements.

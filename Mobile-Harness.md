@@ -1,161 +1,222 @@
 # Mobile Harness
 
-Mobile Harness is the top-level agent and workflow for taking a mobile app from an idea or approved task through implementation, verification, device proof, memory, and the next action.
+Mobile Harness is the top-level orchestrator for Mobile AI Agents. It can start from a rough idea or an existing codebase, then coordinate planning, implementation, tests, UI verification, device QA, memory, and launch preparation.
 
-Version `v1.0.37` adds the [[Enterprise Mobile Harness]] contract for governed runs with policy, risk, scope, rollback, hashed evidence, and machine-readable CI results. `BEGINNER_GUIDED` remains available for developers who have a rough idea but do not yet know which platform, stack, or development sequence to choose.
+Use it when you want one AI system to manage the full mobile delivery loop with as little human effort as safely possible, while still using specialized agents and skills underneath.
 
----
+Choose `BEGINNER_GUIDED` mode if you have only an app idea, do not know the right mobile stack, or want each checkpoint explained in plain language. It uses the same rigorous build and QA gates as the standard harness.
 
-## Install
+Use APPFORGE alone when you only want planning documents. Use Mobile Harness when you want the plan implemented, verified, tested on a device, saved to memory, and continued task by task.
 
-Install the full toolkit:
-
-```bash
-npx mobile-ai-agents@1.0.37 install --tool claude
-```
-
-Or install only Mobile Harness:
+For organization-wide use, add `HARNESS_POLICY.json` and follow the [Enterprise Contract](Enterprise-Mobile-Harness). Governed runs add risk classification, scoped change budgets, owners, policy gates, rollback, expiring exceptions, hashed evidence, and machine-readable CI results.
 
 ```bash
-npx mobile-ai-agents@1.0.37 add agent mobile-harness --tool claude
-npx mobile-ai-agents@1.0.37 add workflow mobile-harness --tool claude
-```
-
-Replace `claude` with `cursor`, `windsurf`, `copilot`, or `codex` when needed.
-
----
-
-## When To Use It
-
-Use Mobile Harness when you want the AI to keep ownership of the complete development loop:
-
-- recommend a practical stack when the platform is undecided
-- create or read product and design documents
-- split work into small independently verifiable tasks
-- select the most relevant specialist agent or skill
-- implement one task at a time
-- run build, lint/static-analysis, and test checks
-- verify behavior against the PRD and design
-- capture emulator, simulator, or device evidence
-- save project context and one clear next action
-
-Use APPFORGE alone when you only want discovery, a PRD, design plan, tasks, or roadmap. Use Mobile Harness when you want that plan implemented and proved.
-
-For larger teams, use [[Enterprise Mobile Harness]] to add run identity, baseline commits, risk classification, scoped change budgets, protected paths, policy gates, accountable exceptions, rollback planning, and schema-backed evidence.
-
-```bash
-npx mobile-ai-agents@1.0.37 harness policy init --profile enterprise
-npx mobile-ai-agents@1.0.37 harness policy validate
+npx mobile-ai-agents harness policy init --profile enterprise
+npx mobile-ai-agents harness policy validate
 ```
 
 ---
 
-## Beginner-Guided Mode
-
-Start with:
+## Mental Model
 
 ```text
-Use MOBILE-HARNESS in BEGINNER_GUIDED mode.
-
-App idea: A simple meal planner for busy parents.
-Target platform: Not sure.
-Experience: I know basic TypeScript and this is my first mobile app.
-Goal: A polished demo.
-
-Recommend the stack, explain why, create the planning documents,
-and stop for approval before coding.
+MOBILE-HARNESS
+├── APPFORGE      → idea, PRD, design, tasks, roadmap
+├── Mobile Memory → long-term memory across days/weeks
+├── AXIOM/SWIFT/DART/BRIDGE → platform code review
+├── /mobile-app-design → screens, navigation, redesigns, and reskins
+├── /mobile-mcp-qa → emulator/device UI verification
+├── /accessibility-audit → accessibility verification
+├── /perf-audit or PERF → performance verification
+├── CRASHER       → crash/debug investigation
+├── LAUNCHPAD     → Play Store listing
+├── SCRIBE        → release notes
+└── PIPELINE      → CI/CD and build/release automation
 ```
 
-Mobile Harness asks only what it cannot infer:
+APPFORGE plans. Mobile Memory remembers. Mobile Harness orchestrates execution and evidence.
+Mobile Flight Recorder records the end-of-session handoff so another session can resume from the exact next action.
 
-1. What does the app do, and who is it for?
-2. Does it target Android, iPhone, or both?
-3. Which programming languages does the developer already know?
-4. Is the goal a learning prototype, polished demo, or production app?
-
-For a new project, common recommendations are:
-
-| Situation | Default Recommendation |
-|---|---|
-| Android only | Kotlin + Jetpack Compose |
-| iPhone/iPad only | Swift + SwiftUI |
-| Android and iOS with TypeScript experience | React Native + Expo + TypeScript |
-| Android and iOS with highly consistent custom UI | Flutter + Dart |
-| Existing app | Keep the existing stack |
-
-The recommendation includes its reason, alternatives, and tradeoff. Mobile Harness does not claim one stack is best for every app.
-
----
-
-## Documents It Creates
-
-Before implementation, beginner-guided mode creates or refreshes:
-
-| Document | Purpose |
-|---|---|
-| `PRD.md` | User problem, smallest useful outcome, requirements, and product decisions |
-| `DESIGN.md` | Screens, states, navigation, visual direction, accessibility, and screenshot plan |
-| `TASKS.md` | Small ordered tasks with acceptance criteria and verification commands |
-| `DEPENDENCIES.md` | Tools, libraries, services, environment variables, and setup blockers |
-| `ROADMAP.md` | Milestones, task order, deferred scope, and release checkpoints |
-| `MOBILE_MEMORY.md` | Decisions, progress, current task, blockers, and one next action |
-
-Each document explains what it means in plain language. Implementation waits until the product plan, design, and task order are approved.
-
----
-
-## Development Loop
+The fixed loop is:
 
 ```text
 PLAN -> DESIGN -> TASK -> IMPLEMENT -> VERIFY -> DEVICE PROOF -> MEMORY -> NEXT ACTION
 ```
 
-| Stage | What Happens |
-|---|---|
-| Plan | Select delivery profile and stack; create or read the PRD and roadmap |
-| Design | Define screens, states, navigation, accessibility, and proof plan |
-| Task | Select exactly one small task and its acceptance criteria |
-| Implement | Route to the narrowest specialist and change only that task |
-| Verify | Run platform review, build, lint/static analysis, tests, and `/prd-verification` |
-| Device proof | Run `/mobile-mcp-qa` and record screenshots and results |
-| Memory | Update `MOBILE_MEMORY.md`, reports, and Mobile Flight Recorder |
-| Next action | Continue, fix a failure, or stop at a human decision |
-
-Use `/mobile-app-design` for screens, navigation changes, redesigns, and reskins. Use `/prd-verification` before marking a task complete and `/mobile-mcp-qa` for real device or simulator evidence.
-
 ---
 
-## Human Stop Gates
+## Beginner-Guided Start
 
-Mobile Harness stops and asks before:
+Mobile Harness asks four simple questions: what the app does and who it serves, whether it targets Android/iPhone/both, which languages you know, and whether you want a learning prototype, polished demo, or production app. It inspects an existing project before recommending a stack.
 
-- the first code change, until PRD/design/tasks are approved
-- a product choice that materially changes the MVP
-- credentials, signing keys, API keys, accounts, or private data
-- destructive actions, irreversible migrations, or deletion of user work
-- paid services, billing changes, purchases, or cost-incurring usage
-- public deployment, store submission, production rollout, or release approval
+For a new project, its defaults are native Compose for Android, native SwiftUI for Apple platforms, React Native with Expo for cross-platform TypeScript developers, and Flutter for teams that accept Dart and prioritize consistent custom UI. The recommendation includes reasons and tradeoffs; it is not treated as universally correct.
 
-At a stop gate it explains what is blocked, why the decision is needed, and the smallest action required from the user.
+Before coding it creates:
 
----
+- `PRD.md` for the user problem and requirements.
+- `DESIGN.md` for screens, states, navigation, accessibility, and screenshot proof.
+- `TASKS.md` for small independently verifiable work items.
+- `DEPENDENCIES.md` for tools, services, keys, and setup.
+- `ROADMAP.md` for milestones and deferred scope.
+- `MOBILE_MEMORY.md` for decisions, progress, blockers, and the next action.
 
-## Resume Later
-
-At session end, Mobile Harness updates Mobile Memory and runs Mobile Flight Recorder. Resume with:
+It stops for approval before the first code change and before credentials, destructive actions, paid services, irreversible migrations, public deployment, or store release.
 
 ```text
-Read MOBILE_AGENCY_CONTEXT.md and MOBILE_MEMORY.md if present.
-Continue from Next Recommended Action.
-Inspect changed files before editing and update the flight recorder before stopping.
+Use MOBILE-HARNESS in BEGINNER_GUIDED mode.
+App idea: A simple meal planner for busy parents.
+Target platform: Not sure.
+Experience: I know basic TypeScript and this is my first mobile app.
+Goal: A polished demo.
+
+Recommend the stack, explain why, create the planning documents, and stop for approval before coding.
 ```
 
 ---
 
-## Output
+## Autonomy Contract
 
-Every cycle produces a `MOBILE_HARNESS_REPORT.md` containing the current loop stage, changed files, specialist review, build/tests, PRD verification, UI match, device QA, acceptance criteria, memory update, remaining issues, and one executable next action.
+Mobile Harness should do the work, not assign work back to the user.
 
-Governed enterprise runs additionally produce `.mobile-ai-agents/harness/runs/<runId>/result.json` and `evidence.json`. Every PASS claim references SHA-256 evidence, and high-risk work must include a tested rollback plan.
+It should autonomously:
 
-[[Home]] · [[Enterprise Mobile Harness]] · [[Agents]] · [[Workflows]] · [[Mobile App Design]]
+- Create missing `PRD.md`, `DESIGN.md`, `TASKS.md`, `DEPENDENCIES.md`, `ROADMAP.md`, `MOBILE_MEMORY.md`, QA reports, and launch docs.
+- Pick practical MVP defaults when the user gives a rough idea.
+- Implement one approved task at a time.
+- Run tests, builds, platform review, PRD checks, UI checks, and Mobile MCP QA when available.
+- Fix failures inside the current task scope.
+- Preserve context so the project can continue across days or weeks.
+
+It should ask the user only for decisions or access it cannot safely infer:
+
+- Business decisions, monetization choices, launch date changes, and MVP scope changes.
+- API keys, certificates, app store access, billing, and credentials.
+- Paid actions, destructive actions, public releases, and legal/privacy policy ownership.
+- Approval before code implementation starts, unless the user has already approved autonomous execution.
+
+---
+
+## Source of Truth
+
+Mobile Harness verifies against docs, not memory:
+
+| Artifact | Required | Used For |
+|---|---|---|
+| `MOBILE_MEMORY.md` | Required for multi-session work | Current context, decisions, next action |
+| `PRD.md` | Required before implementation | Behavior and requirements |
+| `DESIGN.md` or design plan | Required before UI work | Layout, states, visual target |
+| `TASKS.md` | Required before implementation | Task scope and acceptance criteria |
+| `DEPENDENCIES.md` | Required before implementation | Libraries, APIs, env vars |
+| `ROADMAP.md` | Required for idea-to-app work | Milestones, sequence, deferred scope, release checkpoints |
+| `HARNESS_POLICY.json` | Required for enterprise/regulated runs | Risk rules, gates, owners, commands, protected paths, evidence, exceptions |
+| `MOBILE_HARNESS_REPORT.md` | Required after each cycle | Evidence and pass/fail state |
+| `.mobile-ai-agents/harness/runs/<runId>/result.json` | Required for governed runs | CI and audit result |
+
+If these docs are missing, Mobile Harness routes to APPFORGE first.
+
+---
+
+## Basic Prompts
+
+Start a new app:
+
+```text
+Use MOBILE-HARNESS.
+Start from a new app idea and orchestrate APPFORGE, Mobile Memory, implementation, QA, and launch prep.
+```
+
+Resume a long-running project:
+
+```text
+Use MOBILE-HARNESS.
+Read MOBILE_MEMORY.md, PRD.md, DESIGN.md, TASKS.md, and DEPENDENCIES.md.
+Continue from NEXT ACTION.
+```
+
+Run one approved task:
+
+```text
+@MOBILE-HARNESS
+MODE: FEATURE_EXECUTION
+PLATFORM: Android
+STACK: Kotlin, Compose, Hilt, Room
+TASK: Implement TASKS.md Task 4, invoice creation form.
+TEST_COMMAND: ./gradlew testDebugUnitTest
+APP_ID: com.example.invoice
+DONE_CRITERIA:
+- User can enter client, amount, due date, notes.
+- Save button disabled until required fields are valid.
+- Saved invoice appears on dashboard after app restart.
+- UI matches design within 90%.
+```
+
+---
+
+## Report Format
+
+Every run produces:
+
+```text
+MOBILE HARNESS REPORT
+=====================
+Platform:
+Task:
+Status: PASS | FAIL | BLOCKED
+Mode:
+Current Loop Stage:
+Run ID:
+Policy:
+Risk:
+Repository State:
+Scope:
+Beginner Checkpoint:
+Artifacts Read:
+Orchestration State:
+Gate Decisions:
+Exceptions:
+Implementation Summary:
+Code Review:
+Tests:
+PRD Verification:
+UI Match:
+Mobile MCP QA:
+Acceptance Criteria:
+Memory Update:
+Evidence Manifest:
+Rollback:
+Remaining Issues:
+NEXT ACTION:
+```
+
+---
+
+## Pass Criteria
+
+A task is done only when:
+
+- Acceptance criteria pass
+- Tests pass, or skipped tests are explicitly justified
+- PRD verification passes with source references
+- `/prd-verification` proves implementation, UI evidence, tests, and reports match `PRD.md`, `DESIGN.md`, and `TASKS.md`
+- UI match reaches the agreed threshold, default 90%
+- Mobile MCP QA passes, or device QA is explicitly unavailable
+- No CRITICAL platform-review findings remain
+- `MOBILE_MEMORY.md` is updated
+- The report contains one concrete `NEXT ACTION`
+
+---
+
+## Video Demo Script
+
+1. Show `MOBILE-HARNESS` in the README.
+2. Start with: `Use MOBILE-HARNESS. Build this app idea end to end with autonomous execution.`
+3. Show the harness creating or loading `MOBILE_MEMORY.md`.
+4. Show it creating `PRD.md`, `DESIGN.md`, `TASKS.md`, and `DEPENDENCIES.md` instead of asking the user to write them.
+5. Approve the plan once.
+6. Show the harness selecting one task.
+7. Show the harness reading artifacts before editing.
+8. Show one small code change.
+9. Show tests running.
+10. Show PRD verification and UI match review.
+11. Show `/mobile-mcp-qa` device flow.
+12. End on `MOBILE HARNESS REPORT` and updated `MOBILE_MEMORY.md`.
