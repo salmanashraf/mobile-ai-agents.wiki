@@ -14,6 +14,7 @@
 - [Figma MCP and Design Handoff](Figma-MCP)
 - [Figma Spec Tools](Figma-Spec-Tools)
 - [Core Loops](Core-Loops)
+- [Mobile Engineering Loop](Mobile-Engineering-Loop)
 - [Mobile Memory](Mobile-Memory)
 - [Performance Loop](Performance-Loop)
 
