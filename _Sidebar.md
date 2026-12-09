@@ -7,6 +7,7 @@
 **Getting Started**
 - [Using Agents](Using-Agents)
 - [Tool Guides](Tool-Guides)
+- [CLI Device QA Walkthrough](Mobile-MCP-QA)
 
 **Documentation**
 - [All Documentation](Documentation)

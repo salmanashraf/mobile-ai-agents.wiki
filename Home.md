@@ -16,6 +16,8 @@ Mobile AI Agents helps you plan, build, review, test, verify, and release mobile
 
 Start here:
 
+- [[Mobile MCP QA|Mobile-MCP-QA]] — watch the real CLI testing walkthrough and copy the setup and test request.
+
 - [[Mobile Engineering Loop]] - see how planning, implementation, verification, reporting, and saved context fit together.
 - [[Agents]] - choose the right specialist agent and see how to invoke it.
 - [[Skills and Prompts]] - browse every skill by platform and use case.
