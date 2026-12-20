@@ -2,6 +2,10 @@
 
 Use **`/mobile-mcp-qa`** after implementing a feature. The main README demonstrates building a feature with **`/mobile-harness`**; this guide covers device testing separately.
 
+## Alive API and device verification
+
+[Watch the 37-second app recording and follow the verification guide](Alive-Android-Verification). This resumed run checks real local API failure/retry behavior, History counts and filters, and app-restart persistence. It is separate from the CLI session below.
+
 ## Watch the real CLI session
 
 https://github.com/user-attachments/assets/cf3f56be-91c7-489d-a890-de0d7f49bab8
